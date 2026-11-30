@@ -1,4 +1,4 @@
-package modelos;
+package cl.sellocraft.modelos;
 
 public abstract class OrdenSello implements Resumible{
 
