@@ -1,4 +1,4 @@
-package modelos;
+package cl.sellocraft.modelos;
 
 public enum EstadoSolicitud {
 
