@@ -1,25 +1,25 @@
 package modelos;
 
 public class Comprador {
-    private String codigo;
+    private final String codigo;
     private String nombre;
     private String correo;
 
     public Comprador(String codigo, String nombre, String correo) {
 
-        if (codigo== null || codigo.isEmpty()){
-            throw new IllegalArgumentException("Codigo no puede estar vacio.");
+        if (codigo== null || !codigo.matches("ENT-\\d{4}")){
+            throw new IllegalArgumentException("Codigo debe tener un formato de ENT-0001.");
         }
 
-        if (nombre== null || nombre.isEmpty()){
+        if (nombre== null || nombre.isBlank()){
             throw new IllegalArgumentException("Nombre no puede estar vacio.");
         }
 
-        if (correo== null || correo.isEmpty()){
-            throw new IllegalArgumentException("Correo no puede estar vacio.");
+        if (correo == null || !correo.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+")) {
+            throw new IllegalArgumentException(
+                    "Ingrese un formato de correo valido"
+            );
         }
-
-
 
 
 
@@ -32,15 +32,17 @@ public class Comprador {
         return codigo;
     }
 
-    public void setCodigo(String codigo) {
-        this.codigo = codigo;
-    }
 
     public String getNombre() {
         return nombre;
     }
 
     public void setNombre(String nombre) {
+        if (nombre== null || nombre.isBlank()){
+            throw new IllegalArgumentException(
+                    "Nombre no puede estar vacio"
+            );
+        }
         this.nombre = nombre;
     }
 
@@ -49,6 +51,11 @@ public class Comprador {
     }
 
     public void setCorreo(String correo) {
+        if (correo == null || !correo.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+")) {
+            throw new IllegalArgumentException(
+                    "El correo no tiene un formato valido."
+            );
+        }
         this.correo = correo;
     }
 }
