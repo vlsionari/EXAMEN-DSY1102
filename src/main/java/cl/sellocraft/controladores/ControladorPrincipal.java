@@ -168,7 +168,7 @@ public class ControladorPrincipal {
     private void mostrar(Alert.AlertType tipo, String mensaje) {
         Alert alerta = new Alert(tipo, mensaje);
         alerta.setTitle("SelloCraft");
-        alerta.setHeaderText("Aviso");
+        alerta.setHeaderText(tipo == Alert.AlertType.ERROR ? "Error" : "Aviso");
         estilizar(alerta);
         alerta.showAndWait();
     }
