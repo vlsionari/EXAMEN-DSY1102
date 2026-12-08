@@ -1,5 +1,6 @@
 package cl.sellocraft.dao;
 
+import cl.sellocraft.excepciones.PersistenciaException;
 import cl.sellocraft.dao.OrdenSelloDAO;
 import cl.sellocraft.modelos.OrdenSello;
 import cl.sellocraft.modelos.SelloManual;
@@ -42,7 +43,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
             tipo = "AUTOMATICO";
 
         } else {
-            throw new IllegalArgumentException(
+            throw new PersistenciaException(
                     "Tipo de sello invalido"
             );
         }
@@ -65,7 +66,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
                 int filas = ps.executeUpdate();
 
                 if (filas != 1) {
-                    throw new IllegalStateException(
+                    throw new PersistenciaException(
                             "No se pudo registrar la orden"
                     );
                 }
@@ -90,7 +91,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
                         int filasManual = psManual.executeUpdate();
 
                         if (filasManual != 1) {
-                            throw new IllegalStateException(
+                            throw new PersistenciaException(
                                     "No se pudo registrar el sello manual"
                             );
                         }
@@ -121,7 +122,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
                         int filasAutomatico = psAutomatico.executeUpdate();
 
                         if (filasAutomatico != 1) {
-                            throw new IllegalStateException(
+                            throw new PersistenciaException(
                                     "No se pudo registrar el sello automatico"
                             );
                         }
@@ -138,7 +139,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
             }
 
         } catch (SQLException e) {
-            throw new IllegalStateException(
+            throw new PersistenciaException(
                     "Error al registrar orden: " + e.getMessage(), e
             );
         }
@@ -178,11 +179,11 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
 
                         if ("goma".equals(rs.getString("material"))){
                             material="Goma";
-                        } else if ("polimero".equals(rs.getString("material"))) {
+                        } else if ("polímero".equals(rs.getString("material"))) {
                             material="Polimero";
 
                         }else {
-                            throw new IllegalStateException("Material invalido");
+                            throw new PersistenciaException("Material invalido");
                         }
 
                         orden = new SelloManual(
@@ -204,7 +205,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
                             tamano= "Grande";
 
                         }else {
-                            throw new IllegalStateException("Tamaño invalido");
+                            throw new PersistenciaException("Tamaño invalido");
                         }
 
                         if ("negra".equals(rs.getString("tinta"))){
@@ -212,7 +213,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
                         } else if ("color".equals(rs.getString("tinta"))) {
                             tinta= "Color";
                         }else {
-                            throw new IllegalStateException("Tinta invalida");
+                            throw new PersistenciaException("Tinta invalida");
                         }
 
                         orden = new SelloAutomatico(
@@ -225,7 +226,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
                         );
 
                     }else {
-                        throw new IllegalStateException("Tipo de sello invalido");
+                        throw new PersistenciaException("Tipo de sello invalido");
                     }
 
                     String estado= rs.getString("estado");
@@ -238,14 +239,14 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
                     } else if (estado.equals("Finalizada")) {
                         orden.setEstado(EstadoSolicitud.FINALIZADA);
                     }else {
-                        throw new IllegalStateException("Estado invalido");
+                        throw new PersistenciaException("Estado invalido");
                     }
                     return orden;
 
                 }
             }
         }catch (SQLException e){
-            throw new IllegalStateException("Error al buscar orden: "+e.getMessage(),e);
+            throw new PersistenciaException("Error al buscar orden: "+e.getMessage(),e);
         }
         return null;
     }
@@ -292,7 +293,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
                     } else if ("polímero".equals(rs.getString("material"))) {
                         material = "Polimero";
                     } else {
-                        throw new IllegalStateException("Material invalido");
+                        throw new PersistenciaException("Material invalido");
                     }
 
                     orden = new SelloManual(
@@ -314,7 +315,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
                     } else if ("grande".equals(rs.getString("tamano"))) {
                         tamano = "Grande";
                     } else {
-                        throw new IllegalStateException("Tamaño invalido");
+                        throw new PersistenciaException("Tamaño invalido");
                     }
 
                     if ("negra".equals(rs.getString("tinta"))) {
@@ -322,7 +323,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
                     } else if ("color".equals(rs.getString("tinta"))) {
                         tinta = "Color";
                     } else {
-                        throw new IllegalStateException("Tinta invalida");
+                        throw new PersistenciaException("Tinta invalida");
                     }
 
                     orden = new SelloAutomatico(
@@ -335,7 +336,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
                     );
 
                 } else {
-                    throw new IllegalStateException("Tipo de sello invalido");
+                    throw new PersistenciaException("Tipo de sello invalido");
                 }
 
                 String estado = rs.getString("estado");
@@ -347,14 +348,14 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
                 } else if (estado.equals("Finalizada")) {
                     orden.setEstado(EstadoSolicitud.FINALIZADA);
                 } else {
-                    throw new IllegalStateException("Estado invalido");
+                    throw new PersistenciaException("Estado invalido");
                 }
 
                 ordenes.add(orden);
             }
 
         } catch (SQLException e) {
-            throw new IllegalStateException(
+            throw new PersistenciaException(
                     "Error al listar ordenes: " + e.getMessage(), e
             );
         }
@@ -389,7 +390,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
         } else if (orden.getEstado() == EstadoSolicitud.FINALIZADA) {
             estado = "Finalizada";
         } else {
-            throw new IllegalArgumentException("Estado invalido");
+            throw new PersistenciaException("Estado invalido");
         }
 
         if (orden instanceof SelloManual) {
@@ -397,7 +398,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
         } else if (orden instanceof SelloAutomatico) {
             tipo = "AUTOMATICO";
         } else {
-            throw new IllegalArgumentException("Tipo de sello invalido");
+            throw new PersistenciaException("Tipo de sello invalido");
         }
 
         try (Connection conexion = ConexionDB.obtenerConexion();
@@ -418,7 +419,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
                 int filas = ps.executeUpdate();
 
                 if (filas != 1) {
-                    throw new IllegalStateException(
+                    throw new PersistenciaException(
                             "No se pudo actualizar la orden"
                     );
                 }
@@ -444,7 +445,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
                         int filasManual = psManual.executeUpdate();
 
                         if (filasManual != 1) {
-                            throw new IllegalStateException(
+                            throw new PersistenciaException(
                                     "No se pudo actualizar el sello manual"
                             );
                         }
@@ -474,7 +475,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
                         int filasAutomatico = psAutomatico.executeUpdate();
 
                         if (filasAutomatico != 1) {
-                            throw new IllegalStateException(
+                            throw new PersistenciaException(
                                     "No se pudo actualizar el sello automatico"
                             );
                         }
@@ -490,7 +491,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
             }
 
         } catch (SQLException e) {
-            throw new IllegalStateException(
+            throw new PersistenciaException(
                     "Error al actualizar orden: " + e.getMessage(), e
             );
         }
@@ -533,7 +534,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
                 int filas = psOrden.executeUpdate();
 
                 if (filas != 1) {
-                    throw new IllegalStateException(
+                    throw new PersistenciaException(
                             "No se pudo eliminar la orden"
                     );
                 }
@@ -547,7 +548,7 @@ public class OrdenSelloImplDAO implements OrdenSelloDAO {
             }
 
         } catch (SQLException e) {
-            throw new IllegalStateException(
+            throw new PersistenciaException(
                     "Error al eliminar orden: " + e.getMessage(), e
             );
         }

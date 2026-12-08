@@ -1,5 +1,6 @@
 package cl.sellocraft.dao;
 
+import cl.sellocraft.excepciones.PersistenciaException;
 import cl.sellocraft.dao.CompradorDAO;
 import cl.sellocraft.modelos.Comprador;
 import cl.sellocraft.persistencia.ConexionDB;
@@ -20,7 +21,7 @@ public class CompradorImplDAO implements CompradorDAO{
                 + "VALUES (?,?,?)";
 
         try (Connection conexion= ConexionDB.obtenerConexion();
-            PreparedStatement ps= conexion.prepareStatement(sql)){
+             PreparedStatement ps= conexion.prepareStatement(sql)){
 
             ps.setString(1, comprador.getCodigo());
             ps.setString(2, comprador.getNombre());
@@ -29,12 +30,12 @@ public class CompradorImplDAO implements CompradorDAO{
             int filas= ps.executeUpdate();
 
             if (filas !=1){
-                throw new IllegalArgumentException(
+                throw new PersistenciaException(
                         "No se pudo registrar el comprador"
                 );
             }
         }catch (SQLException e){
-            throw new IllegalArgumentException(
+            throw new PersistenciaException(
                     "Error al registrar comprador: "+ e.getMessage(),e
             );
         }
@@ -63,7 +64,7 @@ public class CompradorImplDAO implements CompradorDAO{
                 return null;
             }
         }catch (SQLException e){
-            throw new IllegalStateException(
+            throw new PersistenciaException(
                     "Error al buscar comprador: "+e.getMessage(),e
             );
         }
@@ -91,7 +92,7 @@ public class CompradorImplDAO implements CompradorDAO{
                 compradores.add(comprador);
             }
         }catch (SQLException e){
-            throw new IllegalStateException(
+            throw new PersistenciaException(
                     "Error al listar compradores: "+ e.getMessage(),e
             );
         }
