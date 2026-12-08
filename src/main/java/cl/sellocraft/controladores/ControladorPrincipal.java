@@ -124,6 +124,9 @@ public class ControladorPrincipal {
         }
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION,
                 "¿Eliminar la solicitud " + seleccionada.getCodigo() + "?", ButtonType.OK, ButtonType.CANCEL);
+        confirmacion.setTitle("SelloCraft");
+        confirmacion.setHeaderText("Confirmar eliminación");
+        estilizar(confirmacion);
         Optional<ButtonType> respuesta = confirmacion.showAndWait();
         if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
             try {
@@ -156,7 +159,17 @@ public class ControladorPrincipal {
         }
     }
 
+    private void estilizar(Alert alerta) {
+        DialogPane panel = alerta.getDialogPane();
+        panel.getStylesheets().add(getClass().getResource("/css/sellocraft.css").toExternalForm());
+        panel.getStyleClass().add("dialogo");
+    }
+
     private void mostrar(Alert.AlertType tipo, String mensaje) {
-        new Alert(tipo, mensaje).showAndWait();
+        Alert alerta = new Alert(tipo, mensaje);
+        alerta.setTitle("SelloCraft");
+        alerta.setHeaderText("Aviso");
+        estilizar(alerta);
+        alerta.showAndWait();
     }
 }

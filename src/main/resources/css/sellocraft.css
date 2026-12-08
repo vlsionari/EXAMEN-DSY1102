@@ -159,3 +159,11 @@
     -fx-text-fill: #fff6e6;
     -fx-font-weight: bold;
 }
+.dialogo .content.label {
+    -fx-text-fill: -color-texto;
+}
+.dialogo .button:default {
+    -fx-background-color: -color-tinta;
+    -fx-text-fill: #fff6e6;
+    -fx-font-weight: bold;
+}

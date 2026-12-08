@@ -122,7 +122,12 @@ public class ControladorFormulario {
         } catch (IllegalArgumentException | CodigoDuplicadoException | LimiteActivasExcedidoException e) {
             lblError.setText(e.getMessage());
         } catch (PersistenciaException e) {
-            new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
+            Alert alerta = new Alert(Alert.AlertType.ERROR, e.getMessage());
+            alerta.setTitle("SelloCraft");
+            alerta.setHeaderText("Error");
+            alerta.getDialogPane().getStylesheets().add(getClass().getResource("/css/sellocraft.css").toExternalForm());
+            alerta.getDialogPane().getStyleClass().add("dialogo");
+            alerta.showAndWait();
         }
     }
 
