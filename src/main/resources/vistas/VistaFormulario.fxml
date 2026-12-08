@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="raiz" stylesheets="@../css/sellocraft.css" spacing="12" prefWidth="520"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.sellocraft.controladores.ControladorFormulario">
+    <padding>
+        <Insets top="20" right="24" bottom="20" left="24"/>
+    </padding>
+
+    <Label fx:id="lblTitulo" styleClass="titulo-formulario" text="Registrar solicitud"/>
+
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130" prefWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Código" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="SEL-0001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Descripción" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDescripcion" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Cantidad (1-100)" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCantidad" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Estado" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+    <Label styleClass="seccion" text="Comprador"/>
+    <ComboBox fx:id="cmbComprador" maxWidth="Infinity" promptText="Seleccione un comprador existente"/>
+    <CheckBox fx:id="chkNuevoComprador" text="Registrar un comprador nuevo"/>
+    <VBox fx:id="boxNuevoComprador" spacing="8">
+        <TextField fx:id="txtCompCodigo" promptText="Código del comprador (ENT-0001)"/>
+        <TextField fx:id="txtCompNombre" promptText="Nombre"/>
+        <TextField fx:id="txtCompCorreo" promptText="Correo (nombre@dominio.cl)"/>
+    </VBox>
+
+    <Separator/>
+    <Label styleClass="seccion" text="Tipo de sello"/>
+    <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione SelloManual o SelloAutomatico"/>
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130" prefWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Caracteres (1-500)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCaracteres" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Material" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbMaterial" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Tamaño" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTamano" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Tinta" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTinta" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label fx:id="lblError" styleClass="mensaje-error" wrapText="true"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelar" cancelButton="true"/>
+        <Button text="Guardar" styleClass="boton-primario" onAction="#onGuardar" defaultButton="true"/>
+    </HBox>
+</VBox>
